@@ -1,0 +1,13 @@
+# Python dependencies for Raspberry Pi ArUco detection
+# Install with: pip3 install -r requirements.txt
+
+# Computer Vision
+opencv-python>=4.10.0
+numpy>=2.2.0
+
+# Raspberry Pi Camera Module v2 support (for Raspberry Pi OS)
+picamera2>=0.3.0
+
+# Serial communication (for Step 3)
+pyserial>=3.5
+
