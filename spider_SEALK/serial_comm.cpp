@@ -69,6 +69,16 @@ bool SerialComm::parseAndQueue(String command, Trajectory& traj) {
     Serial.print(F("OK: TURN_RIGHT "));
     Serial.println(n);
   }
+  else if (code.equals("CRAB_LEFT")) {
+    traj.turn_right(n);
+    Serial.print(F("OK: CRAB_LEFT"));
+    Serial.println(n);
+  }
+  else if (code.equals("CRAB_RIGHT")) {
+    traj.turn_right(n);
+    Serial.print(F("OK: CRAB_RIGHT"));
+    Serial.println(n);
+  }
   else if (code.equals("SIT")) {
     traj.sit(0);
     Serial.println(F("OK: SIT"));

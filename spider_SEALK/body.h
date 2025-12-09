@@ -69,6 +69,12 @@ class Body {
                         case Path::TURN_RIGHT:
                             motionController.turn_right(i >= next.number-1);
                             break;
+                        case Path::CRAB_RIGHT:
+                            motionController.crab_step_right(i >= next.number-1);
+                            break;
+                        case Path::CRAB_LEFT:
+                            motionController.crab_step_left(i >= next.number-1);
+                            break;
                         case Path::FORWARD:
                             motionController.step_forward();
                             break;

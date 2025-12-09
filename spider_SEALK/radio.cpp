@@ -34,11 +34,17 @@ bool Radio::process(Trajectory& trajectory, Body& body) {
         case orders::FORWARD:
           trajectory.step_forward(1);
           break;
-        case orders::TURN_RIGHT:
-          trajectory.turn_right(1);
+        case orders::CRAB_RIGHT:
+          trajectory.crab_step_right(1);
+          break;
+        case orders::CRAB_LEFT:
+          trajectory.crab_step_left(1);
           break;
         case orders::TURN_LEFT:
           trajectory.turn_left(1);
+          break;
+        case orders::TURN_RIGHT:
+          trajectory.turn_right(1);
           break;
         case orders::STAND:
           trajectory.stand();

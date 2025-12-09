@@ -285,9 +285,9 @@ def generate_command(tag_center_x, tag_center_y, frame_center_x, frame_center_y)
     # Check horizontal offset (left/right turn)
     if abs(offset_x) >= THRESHOLD_X:
         if offset_x < 0:
-            command = "TURN_LEFT"
+            command = "CRAB_LEFT"
         else:
-            command = "TURN_RIGHT"
+            command = "CRAB_RIGHT"
     # Check vertical offset (forward/backward)
     elif abs(offset_y) >= THRESHOLD_Y:
         if offset_y < 0:  # Tag is above center (robot should move forward)
@@ -447,7 +447,7 @@ while True:
                 if serial_port and serial_port.is_open and command != "STOP":
                     try:
                         # Format: "COMMAND n\n" or just "COMMAND\n" for single actions
-                        if command in ["FORWARD", "BACKWARD", "TURN_LEFT", "TURN_RIGHT"]:
+                        if command in ["FORWARD", "BACKWARD", "CRAB_LEFT", "CRAB_RIGHT"]:
                             # Send with repeat count of 1
                             cmd_str = f"{command} 1\n"
                         else:
@@ -467,11 +467,16 @@ while True:
             break
     
     if not tag_detected:
-        if args["output_commands"] and last_command != "NO_TAG":
-            print("[COMMAND] NO_TAG")
-            last_command = "NO_TAG"
+        if args["output_commands"] and last_command != "TURN":
+            print("[COMMAND] TURN")
+            last_command = "TURN"
+
+            if serial_port and serial_port.is_open:
+                serial_port.write(b"TURN\n")
+
+            last_command = "TURN"
         
-        # Don't send NO_TAG via serial (too frequent when tag is not visible)
+        # Don't send TURN via serial (too frequent when tag is not visible)
         # Only send when transitioning from tag detected to no tag
         
         # Display "No tag detected" message
